@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genealogia Bíblica</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root { --dark: #2c3e50; --gold: #d4ac0d; --bg: #f8f5f0; --item-bg: #fff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        
+        /* Sidebar */
+        .sidebar { width: 280px; background: #222; color: #ddd; display: flex; flex-direction: column; border-right: 1px solid #444; z-index: 100; transition: 0.3s; }
+        .sidebar-header { padding: 15px; background: #1a1a1a; border-bottom: 2px solid var(--gold); }
+        .search-box { width: 100%; padding: 8px; margin-top: 10px; border-radius: 4px; border: none; box-sizing: border-box; }
+        .list { flex: 1; overflow-y: auto; }
+        .item { padding: 12px 15px; border-bottom: 1px solid #333; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .item:hover { background: #333; color: var(--gold); }
+        .item.active { background: var(--gold); color: #000; font-weight: bold; }
+        
+        /* Main */
+        .main { flex: 1; display: flex; flex-direction: column; position: relative; }
+        .top-bar { background: var(--dark); color: white; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 5px 12px; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.9em; margin-left: 5px; }
+        .btn:hover { background: rgba(255,255,255,0.2); }
+        .btn-primary { background: var(--gold); color: black; border: none; font-weight: bold; }
+        .btn-primary:hover { background: #b7950b; }
+
+        .controls { padding: 10px; background: #e0e0e0; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #ccc; font-size: 0.9em; flex-wrap: wrap; }
+        select { padding: 5px; }
+        
+        .graph-container { flex: 1; overflow: auto; background: white; display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
+
+        /* Mobile Toggle */
+        .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5em; cursor: pointer; }
+        @media (max-width: 768px) {
+            .sidebar { position: absolute; left: -280px; height: 100%; }
+            .sidebar.open { left: 0; }
+            .menu-toggle { display: block; margin-right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 style="margin:0; color:var(--gold)">Personagens</h3>
+            <input type="text" class="search-box" placeholder="Filtrar..." onkeyup="filtrarLista(this.value)">
+        </div>
+        <div class="list" id="lista-lateral"></div>
+    </div>
+
+    <div class="main">
+        <div class="top-bar">
+            <div style="display:flex; align-items:center">
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <span id="titulo-foco" style="font-weight:bold; font-size:1.1em">Selecione um Nome</span>
+            </div>
+            <div>
+                <button id="btn-perfil" class="btn btn-primary" style="display:none" onclick="irPerfil()">Ver Perfil Completo</button>
+                <a href="index.html" class="btn">🏠 Início</a>
+            </div>
+        </div>
+
+        <div class="controls">
+            <label>Pais: <select id="pais"><option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option></select></label>
+            <label>Filhos: <select id="filhos"><option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option></select></label>
+            <button class="btn" style="background:#2c3e50" onclick="render()">Atualizar</button>
+        </div>
+
+        <div class="graph-container">
+            <div class="mermaid" id="grafico">graph TD; A[Escolha um personagem na lista]</div>
+        </div>
+    </div>
+
+    <script>
+        let DB = {};
+        let ID_ATUAL = null;
+
+        mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { primaryColor: '#fcfaf5', edgeColor: '#333' } });
+
+        async function init() {
+            try {
+                const res = await fetch('data/genealogia_completa.json');
+                DB = await res.json();
+                populaLista();
+                
+                const url = new URLSearchParams(window.location.search);
+                const foco = url.get('foco');
+                if(foco && DB[foco]) selecionar(foco);
+                
+            } catch(e) {
+                document.getElementById('grafico').innerHTML = "Erro ao carregar dados. Verifique data/genealogia_completa.json";
+            }
+        }
+
+        function populaLista() {
+            const lista = document.getElementById('lista-lateral');
+            const chaves = Object.keys(DB).sort((a,b) => DB[a].nome.localeCompare(DB[b].nome));
+            lista.innerHTML = chaves.map(k => `
+                <div class="item" id="item-${k}" onclick="selecionar('${k}')">
+                    <span>${DB[k].nome}</span>
+                </div>
+            `).join('');
+        }
+
+        function filtrarLista(txt) {
+            const t = txt.toLowerCase();
+            document.querySelectorAll('.item').forEach(el => {
+                el.style.display = el.innerText.toLowerCase().includes(t) ? 'flex' : 'none';
+            });
+        }
+
+        function selecionar(id) {
+            ID_ATUAL = id;
+            document.querySelectorAll('.item').forEach(e => e.classList.remove('active'));
+            const el = document.getElementById(`item-${id}`);
+            if(el) {
+                el.classList.add('active');
+                el.scrollIntoView({block: "center"});
+            }
+            
+            document.getElementById('titulo-foco').innerText = DB[id].nome;
+            document.getElementById('btn-perfil').style.display = 'inline-block';
+            
+            if(window.innerWidth <= 768) toggleMenu(false);
+            render();
+        }
+
+        async function render() {
+            if(!ID_ATUAL) return;
+            const div = document.getElementById('grafico');
+            div.innerHTML = 'Gerando...';
+            div.removeAttribute('data-processed');
+
+            const nP = parseInt(document.getElementById('pais').value);
+            const nF = parseInt(document.getElementById('filhos').value);
+            
+            const nodes = new Set([ID_ATUAL]);
+            const edges = [];
+
+            // Traverse Up (Pais)
+            function sobe(id, nivel) {
+                if(nivel <= 0 || !DB[id] || !DB[id].pai) return;
+                const p = DB[id].pai;
+                if(DB[p]) {
+                    nodes.add(p);
+                    edges.push(`${p} --> ${id}`);
+                    sobe(p, nivel-1);
+                }
+            }
+
+            // Traverse Down (Filhos)
+            function desce(id, nivel) {
+                if(nivel <= 0 || !DB[id]) return;
+                (DB[id].filhos || []).forEach(f => {
+                    if(DB[f]) {
+                        nodes.add(f);
+                        edges.push(`${id} --> ${f}`);
+                        desce(f, nivel-1);
+                    }
+                });
+            }
+
+            sobe(ID_ATUAL, nP);
+            desce(ID_ATUAL, nF);
+
+            let mm = "graph TD\n";
+            mm += `style ${ID_ATUAL} fill:#d4ac0d,stroke:#000,stroke-width:3px\n`;
+            edges.forEach(e => mm += `${e}\n`);
+            nodes.forEach(n => {
+                const lbl = DB[n].titulo ? `${DB[n].nome}<br/><small>${DB[n].titulo}</small>` : DB[n].nome;
+                mm += `${n}["${lbl}"]\n`;
+            });
+
+            try {
+                const { svg } = await mermaid.render('graficoMermaid', mm);
+                div.innerHTML = svg;
+            } catch(e) {
+                div.innerHTML = "Erro ao renderizar gráfico.";
+            }
+        }
+
+        function toggleMenu(force) {
+            const sb = document.getElementById('sidebar');
+            if(force === false) sb.classList.remove('open');
+            else sb.classList.toggle('open');
+        }
+
+        function irPerfil() {
+            window.location.href = `index.html?estudo=${ID_ATUAL}`;
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

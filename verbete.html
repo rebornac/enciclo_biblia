@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definição - Hub Bíblico</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #d4ac0d; --bg: #f4f6f7; --text: #333; --white: #ffffff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding-bottom: 60px; color: var(--text); }
+        
+        header { background: var(--primary); color: var(--white); padding: 15px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: space-between; }
+        .btn-back { text-decoration: none; color: var(--white); font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+        
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .paper { background: var(--white); padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); min-height: 60vh; border-top: 5px solid var(--accent); }
+
+        h1 { margin-top: 0; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 15px; font-size: 2rem; }
+        
+        .definicao-texto { font-size: 1.15rem; line-height: 1.8; color: #444; text-align: justify; margin-top: 20px; }
+        .definicao-texto p { margin-bottom: 1.5rem; }
+        
+        .link-text { color: #b7950b; font-weight: bold; cursor: pointer; border-bottom: 1px dotted var(--accent); background: rgba(212, 172, 13, 0.05); padding: 0 2px; }
+        .link-text:hover { background: var(--accent); color: white; }
+
+        .refs-container { margin-top: 30px; padding-top: 20px; border-top: 1px dashed #ccc; }
+        .refs-title { font-size: 0.9rem; color: #999; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .ref-tag { display: inline-block; background: rgba(212, 172, 13, 0.1); color: #b7950b; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; margin: 0 5px 5px 0; cursor: pointer; transition: 0.2s; }
+        .ref-tag:hover { background: var(--accent); color: white; }
+
+        .btn-fav { background: transparent; border: 2px solid var(--accent); color: var(--accent); padding: 8px 16px; border-radius: 25px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-fav.active { background: var(--accent); color: white; }
+
+        .status-box { text-align: center; padding: 50px; color: #777; }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 999; backdrop-filter: blur(3px); }
+        .modal { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--white); z-index: 1000; border-radius: 20px 20px 0 0; box-shadow: 0 -5px 30px rgba(0,0,0,0.2); transform: translateY(100%); transition: transform 0.3s ease; max-height: 80vh; display: flex; flex-direction: column; }
+        .modal.open { transform: translateY(0); }
+        .modal-header { background: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: 25px; overflow-y: auto; line-height: 1.6; font-size: 1.1rem; }
+        .versiculo { margin-bottom: 10px; }
+        .versiculo sup { color: var(--accent); font-weight: bold; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="dicionario.html" class="btn-back">⬅ Voltar</a>
+    <span style="opacity:0.8; font-size:0.9rem">Dicionário Wycliffe</span>
+</header>
+
+<div class="container">
+    <div class="paper">
+        <div id="loading" class="status-box">Carregando...</div>
+        <div id="content" style="display:none">
+            <div style="display:flex; justify-content:space-between; align-items:start;">
+                <h1 id="titulo"></h1>
+                <button id="btnFav" class="btn-fav" onclick="toggleFav()">☆ Favoritar</button>
+            </div>
+            <div id="texto" class="definicao-texto"></div>
+            <div id="refs-area" class="refs-container" style="display:none">
+                <span class="refs-title">Referências Bíblicas</span>
+                <div id="refs-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="fecharBiblia()"></div>
+<div id="modal-biblia" class="modal">
+    <div class="modal-header">
+        <strong id="ref-titulo">Referência</strong>
+        <button onclick="fecharBiblia()" style="background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div id="ref-texto" class="modal-body"></div>
+</div>
+
+<script>
+    let termoAtual = null;
+    let bibliaData = null;
+    let ultimoLivroDetectado = "";
+
+    const mapaLivros = {
+        "Gênesis": "Gn", "Êxodo": "Ex", "Levítico": "Lv", "Números": "Nm", "Deuteronômio": "Dt",
+        "Josué": "Js", "Juízes": "Jz", "Rute": "Rt", "Crônicas": "Cr", "Reis": "Rs",
+        "Neemias": "Ne", "Ester": "Et", "Salmos": "Sl", "Provérbios": "Pv", "Eclesiastes": "Ec",
+        "Isaías": "Is", "Jeremias": "Jr", "Lamentações": "Lm", "Ezequiel": "Ez", "Daniel": "Dn",
+        "Mateus": "Mt", "Marcos": "Mc", "Lucas": "Lc", "João": "Jo", "Atos": "At",
+        "Romanos": "Rm", "Coríntios": "Co", "Gálatas": "Gl", "Efésios": "Ef", "Filipenses": "Fp",
+        "Colossenses": "Cl", "Tessalonicenses": "Ts", "Timóteo": "Tm", "Tito": "Tt", "Filemom": "Fm",
+        "Hebreus": "Hb", "Tiago": "Tg", "Pedro": "Pe", "Judas": "Jd", "Apocalipse": "Ap"
+    };
+
+    async function init() {
+        let slug = window.location.hash.replace('#', '') || new URLSearchParams(window.location.search).get('id');
+        if(!slug) return;
+
+        try {
+            const letra = slug.charAt(0).toUpperCase();
+            const res = await fetch(`data/${letra}.json`);
+            const dados = await res.json();
+            const item = dados.find(i => i.slug === slug || i.termo.toLowerCase() === slug.toLowerCase());
+            if(item) renderizar(item);
+        } catch(e) { console.error("Erro ao carregar dados:", e); }
+    }
+
+    function renderizar(item) {
+        termoAtual = item;
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+        document.getElementById('titulo').innerText = item.termo;
+        
+        let textoBruto = Array.isArray(item.definicao) ? item.definicao.map(p => `<p>${p}</p>`).join("") : `<p>${item.definicao || ""}</p>`;
+        document.getElementById('texto').innerHTML = processarLinksBiblicos(textoBruto);
+
+        if (item.referencias && item.referencias.length > 0) {
+            document.getElementById('refs-list').innerHTML = item.referencias.map(ref => {
+                const parts = ref.match(/^([\d\s]*[A-Z][a-zçáéíóú]+)\s+(\d+)[:.](\d+(?:[-–]\d+)?)/i);
+                if(parts) {
+                    let livroOriginal = parts[1];
+                    let siglaParaAbrir = converterParaSigla(livroOriginal);
+                    return `<span class="ref-tag" onclick="abrirBiblia('${siglaParaAbrir}', '${parts[2]}', '${parts[3]}')">${ref}</span>`;
+                }
+                return `<span class="ref-tag" style="opacity:0.6">${ref}</span>`;
+            }).join('');
+            document.getElementById('refs-area').style.display = 'block';
+        }
+        checarFavorito();
+    }
+
+    function converterParaSigla(nome) {
+        let sigla = nome.trim();
+        for (let extenso in mapaLivros) {
+            if (sigla.includes(extenso)) sigla = sigla.replace(extenso, mapaLivros[extenso]);
+        }
+        return sigla.replace(/\s+/g, '');
+    }
+
+    function processarLinksBiblicos(html) {
+        const regexCompleta = /((?:\d\s*)?[A-Z][a-zçáéíóú]+(?:\s[A-Z][a-z]+)?)\s+(\d+)[\.:](\d+(?:[-–]\d+)?(?:,\s*\d+)*)/g;
+        const regexCurta = /\((\d+)[\.:](\d+(?:[-–]\d+)?)\)/g;
+
+        let texto = html.replace(regexCompleta, (match, livro, cap, vers) => {
+            let sigla = converterParaSigla(livro);
+            ultimoLivroDetectado = sigla; 
+            return `<span class="link-text" onclick="abrirBiblia('${sigla}', '${cap}', '${vers}')">${match}</span>`;
+        });
+
+        return texto.replace(regexCurta, (match, cap, vers) => {
+            if (ultimoLivroDetectado) {
+                return `(<span class="link-text" onclick="abrirBiblia('${ultimoLivroDetectado}', '${cap}', '${vers}')">${cap}.${vers}</span>)`;
+            }
+            return match;
+        });
+    }
+
+    async function abrirBiblia(sigla, cap, versStr) {
+        const modal = document.getElementById('modal-biblia');
+        const corpo = document.getElementById('ref-texto');
+        const titulo = document.getElementById('ref-titulo');
+        
+        titulo.innerText = `${sigla} ${cap}:${versStr}`;
+        corpo.innerHTML = "Carregando...";
+        
+        document.getElementById('overlay').style.display = 'block';
+        setTimeout(() => modal.classList.add('open'), 10);
+
+        try {
+            if(!bibliaData) bibliaData = await (await fetch('data/biblia_acf.json')).json();
+
+            let chave = Object.keys(bibliaData).find(k => k.toLowerCase() === sigla.toLowerCase()) || sigla;
+            if(!bibliaData[chave] || !bibliaData[chave][cap]) {
+                corpo.innerHTML = "Texto não encontrado."; return;
+            }
+
+            let textoHtml = "";
+            versStr.split(',').forEach(parte => {
+                if(parte.includes('-') || parte.includes('–')) {
+                    let range = parte.split(/[-–]/);
+                    for(let i = parseInt(range[0]); i <= parseInt(range[1]); i++) {
+                        if(bibliaData[chave][cap][i]) textoHtml += `<div class="versiculo"><sup>${i}</sup> ${bibliaData[chave][cap][i]}</div>`;
+                    }
+                } else {
+                    let v = parseInt(parte.trim());
+                    if(bibliaData[chave][cap][v]) textoHtml += `<div class="versiculo"><sup>${v}</sup> ${bibliaData[chave][cap][v]}</div>`;
+                }
+            });
+            corpo.innerHTML = textoHtml || "Versículo não encontrado.";
+        } catch(e) { corpo.innerHTML = "Erro ao carregar Bíblia."; }
+    }
+
+    function fecharBiblia() {
+        document.getElementById('modal-biblia').classList.remove('open');
+        setTimeout(() => { document.getElementById('overlay').style.display = 'none'; }, 300);
+    }
+
+    function toggleFav() {
+        let favs = JSON.parse(localStorage.getItem('fav_dic') || '[]');
+        const idx = favs.findIndex(f => f.slug === termoAtual.slug);
+        if(idx > -1) favs.splice(idx, 1);
+        else favs.push({ slug: termoAtual.slug, termo: termoAtual.termo, resumo: termoAtual.resumo });
+        localStorage.setItem('fav_dic', JSON.stringify(favs));
+        checarFavorito();
+    }
+
+    function checarFavorito() {
+        const favs = JSON.parse(localStorage.getItem('fav_dic') || '[]');
+        const existe = favs.some(f => f.slug === termoAtual.slug);
+        const btn = document.getElementById('btnFav');
+        btn.innerText = existe ? "★ Salvo" : "☆ Favoritar";
+        btn.classList.toggle('active', existe);
+    }
+
+    window.onload = init;
+</script>
+</body>
+</html>

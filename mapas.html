@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Bíblico - Hub Bíblico</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #d4ac0d; --bg: #f4f6f7; --white: #ffffff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding-bottom: 50px; }
+        
+        header { background: var(--primary); color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
+        .btn-back { text-decoration: none; color: white; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
+        
+        .search-box { background: white; padding: 15px; border-radius: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; position: sticky; top: 10px; z-index: 100; border: 1px solid #eee; margin-bottom: 30px; }
+        input { width: 100%; border: none; font-size: 1.1rem; outline: none; margin-left: 10px; font-family: inherit; }
+
+        .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .map-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; border-bottom: 4px solid transparent; display: flex; flex-direction: column; }
+        .map-card:hover { transform: translateY(-5px); border-bottom-color: var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        
+        .map-thumb-wrapper { height: 180px; overflow: hidden; background: #eee; position: relative; display: flex; align-items: center; justify-content: center; }
+        .map-thumb { width: 100%; height: 100%; object-fit: cover; }
+        .img-error { color: #777; font-size: 0.8rem; text-align: center; padding: 10px; display: none; }
+
+        .map-info { padding: 15px; flex: 1; }
+        .map-info h3 { margin: 0; color: var(--primary); font-size: 1.1rem; }
+        .map-info p { margin: 8px 0 0; color: #666; font-size: 0.85rem; line-height: 1.4; }
+        
+        .tag-pill { font-size: 0.75rem; background: #eee; padding: 2px 6px; border-radius: 4px; color: #555; display: inline-block; margin-top: 8px; border: 1px solid #ddd; }
+
+        /* Viewer */
+        .viewer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; z-index: 1000; flex-direction: column; }
+        .viewer-header { padding: 15px 25px; color: white; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.5); }
+        .viewer-content { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 20px; }
+        .viewer-img { max-width: 95%; max-height: 95%; transition: transform 0.3s ease; cursor: zoom-in; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+        .viewer-img.zoomed { transform: scale(2.5); cursor: zoom-out; max-width: none; max-height: none; }
+        .close-btn { background: none; border: none; color: white; font-size: 2.5rem; cursor: pointer; line-height: 1; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="btn-back">⬅ Voltar ao Hub</a>
+    <span>Atlas Bíblico Digital</span>
+</header>
+
+<div class="container">
+    <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="buscaMapa" placeholder="Pesquisar cidade (ex: Jerusalém, Éfeso)..." autocomplete="off">
+    </div>
+
+    <div id="map-grid" class="map-grid">
+        </div>
+</div>
+
+<div id="viewer" class="viewer-overlay" onclick="fecharMapaFora(event)">
+    <div class="viewer-header">
+        <h2 id="viewer-title" style="margin:0; font-family:'Segoe UI'; font-weight: normal;">Nome do Mapa</h2>
+        <button class="close-btn" onclick="fecharMapa()">&times;</button>
+    </div>
+    <div class="viewer-content">
+        <img id="viewer-img" class="viewer-img" src="" onclick="toggleZoom(this, event)">
+    </div>
+</div>
+
+<script>
+    let mapasData = [];
+
+    async function carregarMapas() {
+        try {
+            const res = await fetch('data/mapas.json');
+            if (!res.ok) throw new Error("JSON não encontrado");
+            mapasData = await res.json();
+            renderizarMapas(mapasData);
+            
+            // *** NOVO: Verifica se deve abrir um mapa vindo da URL ***
+            verificarUrlParaAbrir();
+
+        } catch (e) {
+            console.error("Erro ao carregar mapas:", e);
+            document.getElementById('map-grid').innerHTML = '<p style="text-align:center">Erro ao carregar dados dos mapas. Verifique o console.</p>';
+        }
+    }
+
+    function verificarUrlParaAbrir() {
+        const params = new URLSearchParams(window.location.search);
+        const arquivoParaAbrir = params.get('abrir'); // Ex: mapa01.png
+        let tituloLocal = params.get('titulo'); // Ex: Ur dos Caldeus
+
+        if (arquivoParaAbrir) {
+            // Se não veio título na URL, tenta achar o título original do mapa
+            if (!tituloLocal) {
+                const mapaInfo = mapasData.find(m => m.arquivo === arquivoParaAbrir);
+                tituloLocal = mapaInfo ? mapaInfo.titulo : "Visualização do Mapa";
+            }
+            
+            // Abre o modal diretamente
+            abrirMapa(arquivoParaAbrir, tituloLocal);
+        }
+    }
+
+    function renderizarMapas(dados) {
+        const grid = document.getElementById('map-grid');
+        if (dados.length === 0) {
+            grid.innerHTML = '<p style="text-align:center; color:#999; grid-column: 1/-1;">Nenhum mapa encontrado.</p>';
+            return;
+        }
+        
+        grid.innerHTML = dados.map(m => {
+            const previewCidades = (m.cidades || []).slice(0, 3).join(", ");
+            const mais = (m.cidades || []).length > 3 ? `+${m.cidades.length - 3}` : "";
+
+            return `
+            <div class="map-card" onclick="abrirMapa('${m.arquivo}', '${m.titulo}')">
+                <div class="map-thumb-wrapper">
+                    <img src="assets/mapas/${m.arquivo}" class="map-thumb" alt="${m.titulo}" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="img-error">⚠️ Imagem não encontrada</div>
+                </div>
+                <div class="map-info">
+                    <h3>${m.titulo}</h3>
+                    <p>${m.descricao}</p>
+                    ${previewCidades ? `<div class="tag-pill">📍 ${previewCidades} ${mais}</div>` : ''}
+                </div>
+            </div>
+            `;
+        }).join('');
+    }
+
+    function abrirMapa(arquivo, titulo) {
+        const img = document.getElementById('viewer-img');
+        const modal = document.getElementById('viewer');
+        
+        img.src = `assets/mapas/${arquivo}`;
+        document.getElementById('viewer-title').innerText = titulo;
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function fecharMapa() {
+        const modal = document.getElementById('viewer');
+        const img = document.getElementById('viewer-img');
+        modal.style.display = 'none';
+        img.classList.remove('zoomed');
+        document.body.style.overflow = 'auto';
+        
+        // Limpa a URL ao fechar para não reabrir ao atualizar a página
+        window.history.pushState({}, document.title, window.location.pathname);
+    }
+
+    function fecharMapaFora(event) {
+        if (event.target.id === 'viewer' || event.target.className === 'viewer-content') {
+            fecharMapa();
+        }
+    }
+
+    function toggleZoom(img, event) {
+        event.stopPropagation();
+        img.classList.toggle('zoomed');
+    }
+
+    // Busca
+    document.getElementById('buscaMapa').addEventListener('input', (e) => {
+        const termo = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const filtrados = mapasData.filter(m => {
+            const titulo = m.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const desc = m.descricao.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const cidades = (m.cidades || []).join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            return titulo.includes(termo) || desc.includes(termo) || cidades.includes(termo);
+        });
+        renderizarMapas(filtrados);
+    });
+
+    window.onload = carregarMapas;
+</script>
+</body>
+</html>

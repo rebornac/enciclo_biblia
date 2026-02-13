@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritos</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #d4ac0d; --bg: #f4f6f7; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; }
+        header { background: var(--primary); color: white; padding: 15px; display: flex; gap: 10px; align-items: center; }
+        a { color: white; text-decoration: none; font-weight: bold; }
+        .list { padding: 20px; max-width: 600px; margin: 0 auto; }
+        .item { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid var(--accent); cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        h3 { margin: 0; color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="dicionario.html">⬅ Dicionário</a>
+    <h1>Meus Favoritos</h1>
+</header>
+
+<div class="list" id="lista"></div>
+
+<script>
+    const favs = JSON.parse(localStorage.getItem('fav_dic') || '[]');
+    const div = document.getElementById('lista');
+
+    if(favs.length === 0) {
+        div.innerHTML = "<p style='text-align:center; color:#777'>Nenhum favorito salvo ainda.</p>";
+    } else {
+        div.innerHTML = favs.map(f => `
+            <div class="item" onclick="window.location.href='verbete.html?id=${f.s}'">
+                <h3>${f.t}</h3>
+                <small>${f.r || 'Ver definição'}</small>
+            </div>
+        `).join('');
+    }
+</script>
+</body>
+</html>

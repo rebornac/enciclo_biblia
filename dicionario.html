@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wycliffe Pro - Busca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2c3e50; --accent: #d4ac0d; --bg: #f4f6f7; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 20px; padding-bottom: 80px; }
+        #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; }
+        .loader { width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.2); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .container { max-width: 550px; margin: 0 auto; position: relative; }
+        .btn-hub { position: absolute; top: 0; left: 0; text-decoration: none; color: #7f8c8d; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        header { text-align: center; margin-bottom: 30px; margin-top: 10px; }
+        h1 { font-family: 'Merriweather', serif; color: var(--primary); margin-bottom: 5px; }
+        .stats { font-size: 0.75rem; color: #999; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+        .search-box { background: white; padding: 15px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; position: sticky; top: 10px; z-index: 100; border: 1px solid #eee; align-items: center; }
+        input { width: 100%; border: none; font-size: 1.1rem; outline: none; margin-left: 10px; }
+        #card-aleatorio { background: white; margin-top: 25px; padding: 25px; border-radius: 15px; border-left: 6px solid var(--accent); display: none; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .result-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 12px; cursor: pointer; transition: 0.2s; border-left: 4px solid transparent; }
+        .result-card:hover { transform: translateY(-2px); border-left-color: var(--accent); }
+        .nav-footer { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 15px 0; border-top: 3px solid var(--accent); }
+        .nav-footer a { text-decoration: none; color: #bdc3c7; font-weight: bold; font-size: 0.8rem; }
+        .nav-footer a.active { color: var(--primary); }
+    </style>
+</head>
+<body>
+<div id="splash"><h1 style="color:white;">Dicionário</h1><div class="loader"></div></div>
+<div class="container">
+    <a href="index.html" class="btn-hub">⬅ Hub</a>
+    <header><h1>Wycliffe</h1><div id="contagem" class="stats">CARREGANDO...</div></header>
+    <div class="search-box"><span>🔍</span><input id="inputBusca" placeholder="Pesquisar termo..." autocomplete="off"></div>
+    <div id="card-aleatorio">
+        <h2 id="rand-t"></h2><p id="rand-r"></p>
+        <button onclick="irAleatorio()" style="background:var(--primary); color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;">Ler Definição</button>
+    </div>
+    <div id="resultados" style="margin-top:20px;"></div>
+</div>
+<nav class="nav-footer"><a href="dicionario.html" class="active">📖 VERBETES</a><a href="favoritos.html">⭐ FAVORITOS</a></nav>
+<script>
+    const splash = document.getElementById('splash');
+    function fecharSplash() { splash.style.opacity = '0'; setTimeout(() => splash.style.display = 'none', 500); }
+    
+    fetch('data/index_busca.json').then(r => r.json()).then(data => {
+        document.getElementById("contagem").innerText = `${data.length} TERMOS`;
+        if(data.length > 0) {
+            const item = data[Math.floor(Math.random() * data.length)];
+            document.getElementById("rand-t").innerText = item.t;
+            document.getElementById("rand-r").innerText = item.r || "";
+            window.slugAleatorio = item.s;
+            document.getElementById("card-aleatorio").style.display = "block";
+        }
+        fecharSplash();
+        document.getElementById("inputBusca").addEventListener("input", e => {
+            const termo = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const filtrados = data.filter(v => v.t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(termo)).slice(0, 50);
+            document.getElementById("resultados").innerHTML = filtrados.map(v => `
+                <div class="result-card" onclick="location.href='verbete.html?id=${v.s}'">
+                    <h3>${v.t}</h3><p>${v.r || ''}</p>
+                </div>`).join("");
+        });
+    });
+    function irAleatorio() { if(window.slugAleatorio) location.href = `verbete.html?id=${window.slugAleatorio}`; }
+</script>
+</body>
+</html>

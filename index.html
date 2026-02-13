@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Data - Central</title>
+    <style>
+        :root { 
+            --dark: #2c3e50; 
+            --accent: #d4ac0d; 
+            --light: #f4f6f7; 
+            --sidebar-w: 300px;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; height: 100vh; overflow: hidden; background: var(--light); }
+
+        /* --- BARRA LATERAL --- */
+        .sidebar { width: var(--sidebar-w); background: #222; color: #ecf0f1; display: flex; flex-direction: column; border-right: 1px solid #444; transition: 0.3s; z-index: 10; }
+        .sidebar-header { padding: 20px; background: #1a1a1a; border-bottom: 3px solid var(--accent); }
+        .search-box { width: 100%; padding: 10px; border-radius: 5px; border: none; margin-top: 10px; background: #333; color: white; outline: none; }
+        
+        .char-list { flex: 1; overflow-y: auto; }
+        .char-item { padding: 12px 20px; border-bottom: 1px solid #333; cursor: pointer; transition: 0.2s; display: flex; justify-content: space-between; align-items: center; }
+        .char-item:hover { background: #333; color: var(--accent); }
+        .char-item.active { background: var(--accent); color: #222; font-weight: bold; }
+
+        /* --- ÁREA PRINCIPAL --- */
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
+        .top-bar { background: white; padding: 15px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: space-between; }
+        
+        /* Dashboard */
+        .dashboard-view { padding: 40px; max-width: 1000px; margin: 0 auto; width: 100%; }
+        .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px; }
+        .module-card { background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-decoration: none; color: var(--dark); transition: 0.3s; }
+        .module-card:hover { transform: translateY(-5px); border-bottom: 5px solid var(--accent); }
+
+        /* Perfil */
+        .profile-view { display: none; padding: 30px; max-width: 1000px; margin: 0 auto; width: 100%; animation: fadeIn 0.3s; }
+        .profile-header { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 5px solid var(--accent); }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 20px 0; }
+        .info-box { background: #f8f9fa; padding: 12px; border-radius: 8px; border: 1px solid #eee; }
+        .info-label { font-size: 0.75rem; text-transform: uppercase; color: #95a5a6; font-weight: bold; display: block; }
+
+        .details-container { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .details-section { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        
+        /* Mapa e Refs */
+        .map-section-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; height: fit-content; }
+        .map-thumb { width: 100%; border-radius: 10px; border: 3px solid #eee; cursor: pointer; transition: 0.3s; }
+        .map-thumb:hover { border-color: var(--accent); }
+
+        .ref-badge { display: inline-block; background: #e8f0fe; color: #1a73e8; padding: 5px 10px; border-radius: 5px; font-size: 0.85rem; font-weight: bold; margin: 3px; border: 1px solid #d2e3fc; text-decoration: none; }
+        
+        .btn-action { background: var(--dark); color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 20px; font-weight: bold; }
+        .btn-back { background: transparent; color: #7f8c8d; border: 1px solid #ccc; margin-right: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h3 style="margin:0; color:var(--accent)">Personagens</h3>
+            <input type="text" class="search-box" placeholder="Buscar..." onkeyup="filtrarLateral(this.value)">
+        </div>
+        <div class="char-list" id="lista-lateral">
+            <div style="padding:20px; color:#999; text-align:center;">Carregando...</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <div style="font-weight:bold; color:var(--dark)">Bíblia Data Hub</div>
+            <div id="status-db" style="font-size:0.8rem; color:#27ae60;">● Conectado</div>
+        </div>
+
+        <div id="view-dashboard" class="dashboard-view">
+            <div style="text-align:center">
+                <h2>O que vamos estudar hoje?</h2>
+                <p>Navegue pelos módulos ou selecione um personagem bíblico à esquerda.</p>
+            </div>
+            <div class="modules-grid">
+                <a href="genealogia.html" class="module-card"><span style="font-size:2rem">🌳</span><br><b>Genealogia</b></a>
+                <a href="mapas.html" class="module-card"><span style="font-size:2rem">🗺️</span><br><b>Atlas Bíblico</b></a>
+                <a href="biblia.html" class="module-card"><span style="font-size:2rem">✝️</span><br><b>Ler a Bíblia</b></a>
+            </div>
+        </div>
+
+        <div id="view-profile" class="profile-view">
+            <div class="profile-header">
+                <h1 id="p-nome" style="margin:0">Nome</h1>
+                <p id="p-significado" style="font-style:italic; color:#7f8c8d"></p>
+                
+                <div class="info-grid">
+                    <div class="info-box"><span class="info-label">Ocupação</span><span id="p-ocupacao">-</span></div>
+                    <div class="info-box"><span class="info-label">Pai</span><span id="p-pai">-</span></div>
+                    <div class="info-box"><span class="info-label">Cidade</span><span id="p-cidade">-</span></div>
+                    <div class="info-box"><span class="info-label">Era</span><span id="p-era">-</span></div>
+                </div>
+            </div>
+
+            <div class="details-container">
+                <div class="details-section">
+                    <h3>Principais Fatos</h3>
+                    <ul id="p-fatos" style="line-height:1.7; color:#444"></ul>
+                    
+                    <h3 style="margin-top:25px; font-size:1.1rem">Referências Bíblicas</h3>
+                    <div id="p-refs"></div>
+
+                    <div style="margin-top:30px; border-top:1px solid #eee; padding-top:20px;">
+                        <button class="btn-action btn-back" onclick="voltarDashboard()">⬅ Voltar</button>
+                        <a id="btn-tree" href="#" class="btn-action">Ver na Árvore 🌳</a>
+                    </div>
+                </div>
+
+                <div id="map-section" class="map-section-card">
+                    <h3 style="color:var(--accent); margin-top:0;">📍 Localização</h3>
+                    <p id="p-local-nome" style="font-weight:bold; color:#555"></p>
+                    <img id="p-mapa-img" src="" class="map-thumb">
+                    <p style="font-size:0.8rem; color:#999; margin-top:10px;">Clique na imagem para abrir o mapa interativo.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let DB = {};
+
+        async function init() {
+            try {
+                // Carrega o JSON com proteção contra cache
+                const res = await fetch('./data/personagens.json?v=' + Date.now());
+                if(!res.ok) throw new Error("Erro ao carregar banco de dados.");
+                
+                DB = await res.json();
+                popularLateral();
+
+                // Verifica se há um ID na URL para abrir direto
+                const urlParams = new URLSearchParams(window.location.search);
+                const id = urlParams.get('id');
+                if(id && DB[id]) abrirPerfil(id);
+
+            } catch (e) {
+                document.getElementById('lista-lateral').innerHTML = `<div style="color:red; padding:20px;">${e.message}</div>`;
+            }
+        }
+
+        function popularLateral() {
+            const lista = document.getElementById('lista-lateral');
+            const chaves = Object.keys(DB).sort((a,b) => DB[a].nome.localeCompare(DB[b].nome));
+            
+            lista.innerHTML = chaves.map(key => `
+                <div class="char-item" id="item-${key}" onclick="abrirPerfil('${key}')">
+                    <span>${DB[key].nome}</span>
+                    <span style="opacity:0.3">❯</span>
+                </div>
+            `).join('');
+        }
+
+        function abrirPerfil(id) {
+            const p = DB[id];
+            if(!p) return;
+
+            // Interface
+            document.getElementById('view-dashboard').style.display = 'none';
+            document.getElementById('view-profile').style.display = 'block';
+            document.querySelectorAll('.char-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`item-${id}`)?.classList.add('active');
+
+            // Dados Básicos
+            document.getElementById('p-nome').innerText = p.nome;
+            document.getElementById('p-significado').innerText = p.significado ? `"${p.significado}"` : "";
+            document.getElementById('p-ocupacao').innerText = p.ocupacao || "-";
+            document.getElementById('p-cidade').innerText = p.cidade_natal || "-";
+            document.getElementById('p-era').innerText = p.era || "-";
+            
+            // Lógica para Nome do Pai (Verifica se o pai também é um personagem no DB)
+            const paiData = DB[p.pai];
+            document.getElementById('p-pai').innerText = paiData ? paiData.nome : (p.pai || "-");
+
+            // Fatos
+            document.getElementById('p-fatos').innerHTML = (p.fatos || []).map(f => `<li>${f}</li>`).join('');
+
+            // Referências Bíblicas (Link para bíblia online ou seu módulo biblia.html)
+            document.getElementById('p-refs').innerHTML = (p.refs || []).map(r => `
+                <a href="biblia.html?livro=${r.b}&cap=${r.c}" class="ref-badge">${r.b} ${r.c}:${r.v}</a>
+            `).join('');
+
+            // Link da Árvore
+            document.getElementById('btn-tree').href = `genealogia.html?foco=${id}`;
+
+            // Mapa
+            const mapCard = document.getElementById('map-section');
+            if (p.localizacao && p.localizacao.mapa) {
+                document.getElementById('p-local-nome').innerText = p.localizacao.ponto;
+                const img = document.getElementById('p-mapa-img');
+                img.src = `assets/mapas/${p.localizacao.mapa}`;
+                img.onclick = () => {
+                    window.location.href = `mapas.html?abrir=${p.localizacao.mapa}&titulo=${encodeURIComponent(p.localizacao.ponto)}`;
+                };
+                mapCard.style.display = 'block';
+            } else {
+                mapCard.style.display = 'none';
+            }
+        }
+
+        function filtrarLateral(txt) {
+            const t = txt.toLowerCase();
+            document.querySelectorAll('.char-item').forEach(el => {
+                el.style.display = el.innerText.toLowerCase().includes(t) ? 'flex' : 'none';
+            });
+        }
+
+        function voltarDashboard() {
+            document.getElementById('view-profile').style.display = 'none';
+            document.getElementById('view-dashboard').style.display = 'block';
+            document.querySelectorAll('.char-item').forEach(el => el.classList.remove('active'));
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
