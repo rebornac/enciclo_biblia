@@ -1,0 +1,86 @@
+[
+  {
+    "id": "mapa01",
+    "arquivo": "mapa01.png",
+    "titulo": "Canaã: Geografia Geral",
+    "descricao": "As principais cidades da região da Palestina e Fenícia.",
+    "cidades": ["Sidom", "Tiro", "Ptolemaida", "Aco", "Nazaré", "Megido", "Samaria", "Jope", "Asdode", "Ecrom", "Ascalom", "Gaza", "Laquis", "Berseba", "Jerusalém", "Belém", "Hebrom", "Gilgal", "Jericó", "Rabá", "Amã", "Dã", "Damasco"]
+  },
+  {
+    "id": "mapa02",
+    "arquivo": "mapa02.png",
+    "titulo": "A Rota do Êxodo",
+    "descricao": "A jornada de Israel do Egito até as planícies de Moabe.",
+    "cidades": ["Ramessés", "Tânis", "Sucote", "Pi-Hairote", "Mara", "Elim", "Dofca", "Refidim", "Monte Sinai", "Horebe", "Eziom-Geber", "Cades-Barneia", "Monte Hor", "Arnom", "Dibom", "Gilgal", "Ai", "Jericó"]
+  },
+  {
+    "id": "mapa03",
+    "arquivo": "mapa03.png",
+    "titulo": "A Conquista e os Juízes",
+    "descricao": "Cidades fortificadas e territórios durante o assentamento das tribos.",
+    "cidades": ["Tiro", "Aco", "Dor", "Megido", "Hazor", "Dã", "Ramote-Gileade", "Jabes-Gileade", "Sucote", "Rabá", "Jope", "Asdode", "Ascalom", "Gaza", "Gate", "Laquis", "Berseba", "Arade", "Hebrom", "Belém", "Jerusalém", "Jericó", "Betel", "Siló", "Siquém", "Bete-Seã", "Cades-Barneia"]
+  },
+  {
+    "id": "mapa04",
+    "arquivo": "mapa04.png",
+    "titulo": "O Reino Unido (Saul, Davi e Salomão)",
+    "descricao": "A extensão máxima do reino de Israel unificado.",
+    "cidades": ["Tiro", "Aco", "Dor", "Megido", "Dã", "Hazor", "Jezreel", "Bete-Seã", "Ramote-Gileade", "Sucote", "Hesbom", "Medeba", "Gilgal", "Jericó", "Gibeá", "Betel", "Siló", "Siquém", "Jerusalém", "Belém", "Hebrom", "En-Gedi", "Laquis", "Gate", "Gezer", "Asdode", "Ascalom", "Gaza", "Ziclague", "Berseba", "Arade", "Cades-Barneia", "Bozra", "Eziom-Geber"]
+  },
+  {
+    "id": "mapa06",
+    "arquivo": "mapa06.png",
+    "titulo": "O Império Babilônico e Persa",
+    "descricao": "O cenário do Cativeiro e da reconstrução.",
+    "cidades": ["Trôade", "Atenas", "Esparta", "Carquêmis", "Megido", "Jerusalém", "Babilônia", "Susã", "Mênfis", "Tebas"]
+  },
+  {
+    "id": "mapa07",
+    "arquivo": "mapa07.png",
+    "titulo": "O Mundo Antigo (Visão Geral)",
+    "descricao": "Principais capitais e centros de civilização da antiguidade bíblica.",
+    "cidades": ["Trôade", "Atenas", "Esparta", "Jerusalém", "Mênfis", "Tebas", "Babilônia", "Susã"]
+  },
+  {
+    "id": "mapa08",
+    "arquivo": "mapa08.png",
+    "titulo": "O Mundo Greco-Romano",
+    "descricao": "O cenário do Novo Testamento e a expansão romana.",
+    "cidades": ["Roma", "Cartago", "Tessalônica", "Atenas", "Éfeso", "Antioquia", "Jerusalém", "Alexandria", "Mênfis", "Tebas"]
+  },
+  {
+    "id": "mapa09",
+    "arquivo": "mapa09.png",
+    "titulo": "O Mundo dos Patriarcas",
+    "descricao": "As jornadas de Abraão, Isaque e Jacó pelo Crescente Fértil.",
+    "cidades": ["Troia", "Carquêmis", "Hará", "Padã-Arã", "Ur", "Nínive", "Assur", "Babilônia", "Babel", "Sinar", "Susã", "Sidom", "Tiro", "Damasco", "Megido", "Jerusalém", "Salém", "Berseba", "Om", "Gósen", "Eziom-Geber"]
+  },
+  {
+    "id": "mapa10",
+    "arquivo": "mapa10.png",
+    "titulo": "Os Reinos de Israel e Judá",
+    "descricao": "O reino dividido: Israel ao norte e Judá ao sul.",
+    "cidades": ["Sidom", "Tiro", "Aco", "Hazor", "Dã", "Laís", "Gaté-Hefer", "Endor", "Megido", "Jezreel", "Bete-Seã", "Dotã", "Samaria", "Siquém", "Siló", "Betel", "Luz", "Ai", "Gibeom", "Jope", "Asdode", "Ascalom", "Gaza", "Gate", "Ecrom", "Laquis", "Gerar", "Berseba", "Jericó", "Rabá", "Amã", "Jerusalém", "Belém", "Tecoa", "Hebrom", "En-Gedi", "Quir-Heres"]
+  },
+  {
+    "id": "mapa11",
+    "arquivo": "mapa11.png",
+    "titulo": "O Ministério de Jesus",
+    "descricao": "Galileia, Samaria e Judeia nos tempos de Cristo.",
+    "cidades": ["Sidom", "Sarepta", "Tiro", "Ptolemaida", "Aco", "Cesareia", "Jope", "Azoto", "Ascalom", "Gaza", "Samaria", "Sicar", "Arimateia", "Betel", "Jericó", "Jerusalém", "Betfagé", "Belém", "Hebrom", "Berseba", "Massada", "Maqueronte", "Filadélfia", "Gadara", "Naim", "Nazaré", "Caná", "Cafarnaum", "Corazim", "Magdala", "Tiberíades", "Betsaida", "Cesareia de Filipe", "Salim", "Enom", "Damasco"]
+  },
+  {
+    "id": "mapa12",
+    "arquivo": "mapa12.png",
+    "titulo": "Jerusalém no Tempo de Jesus",
+    "descricao": "Planta detalhada da cidade santa e os locais da Paixão.",
+    "cidades": ["Gólgota", "Horto do Sepulcro", "Fortaleza Antônia", "Tanque de Betesda", "Tanque de Israel", "Templo", "Pináculo", "Pórtico Real", "Escadaria", "Tanque da Torre", "Palácio Asmoneu", "Palácio de Herodes", "Casa de Caifás", "Cenáculo", "Tanque de Siloé", "Manancial de Giom", "Túnel de Ezequias", "Porta das Águas", "Fonte de En-Rogel", "Tanque da Serpente", "Monte das Oliveiras", "Jardim do Getsêmani"]
+  },
+  {
+    "id": "mapa13",
+    "arquivo": "mapa13.png",
+    "titulo": "As Viagens de Paulo",
+    "descricao": "A expansão do Evangelho pelo Mediterrâneo.",
+    "cidades": ["Roma", "Três Tavernas", "Praça de Ápio", "Potéoli", "Régio", "Siracusa", "Melita", "Malta", "Cirene", "Alexandria", "Trôade", "Filipos", "Tessalônica", "Bereia", "Atenas", "Corinto", "Pérgamo", "Esmirna", "Éfeso", "Laodiceia", "Mileto", "Mira", "Cnido", "Antioquia", "Damasco", "Sidom", "Tiro", "Ptolemaida", "Cesareia", "Jope", "Gaza", "Samaria", "Jerusalém", "Tarso", "Icônio", "Listra", "Derbe", "Perge", "Chipre", "Salamina", "Pafos"]
+  }
+]

@@ -1,0 +1,948 @@
+{
+  "deus": {
+    "nome": "DEUS",
+    "significado": "O Criador",
+    "sexo": "M",
+    "pai": null,
+    "ocupacao": "Soberano do Universo",
+    "cidade_natal": "Eternidade",
+    "era": "Pré-História",
+    "tribo": "-",
+    "fatos": [
+      "Criou os céus e a terra.",
+      "É o Alfa e o Ômega."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "1",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Universo"
+    }
+  },
+  "adao": {
+    "nome": "Adão",
+    "significado": "Homem / Solo Vermelho",
+    "sexo": "M",
+    "pai": "deus",
+    "ocupacao": "Jardineiro / Patriarca",
+    "cidade_natal": "Jardim do Éden",
+    "era": "Criação",
+    "tribo": "Humanidade",
+    "fatos": [
+      "Primeiro homem criado.",
+      "Nomeou todos os animais.",
+      "Viveu 930 anos."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "2",
+        "v": "7"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Babel (Sinar)"
+    }
+  },
+  "eva": {
+    "nome": "Eva",
+    "significado": "Mãe de todos os viventes",
+    "sexo": "F",
+    "pai": "adao",
+    "ocupacao": "Matriarca",
+    "cidade_natal": "Jardim do Éden",
+    "era": "Criação",
+    "tribo": "Humanidade",
+    "fatos": [
+      "Formada da costela de Adão.",
+      "Primeira mulher e mãe."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "3",
+        "v": "20"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Babel (Sinar)"
+    }
+  },
+  "caim": {
+    "nome": "Caim",
+    "significado": "Adquirido",
+    "sexo": "M",
+    "pai": "adao",
+    "ocupacao": "Agricultor",
+    "cidade_natal": "Arredores do Éden",
+    "era": "Criação",
+    "tribo": "Cainitas",
+    "fatos": [
+      "Primeiro homicida da história.",
+      "Fundou a primeira cidade, Enoque."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "4",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Babel (Sinar)"
+    }
+  },
+  "abel": {
+    "nome": "Abel",
+    "significado": "Sopro / Vapor",
+    "sexo": "M",
+    "pai": "adao",
+    "ocupacao": "Pastor",
+    "cidade_natal": "Arredores do Éden",
+    "era": "Criação",
+    "tribo": "Humanidade",
+    "fatos": [
+      "Ofereceu um sacrifício agradável a Deus.",
+      "Primeiro mártir da fé."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "4",
+        "v": "4"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Babel (Sinar)"
+    }
+  },
+  "sete": {
+    "nome": "Sete",
+    "significado": "Compensação",
+    "sexo": "M",
+    "pai": "adao",
+    "ocupacao": "Patriarca",
+    "cidade_natal": "Mundo Antigo",
+    "era": "Criação",
+    "tribo": "Setitas",
+    "fatos": [
+      "Substituto de Abel.",
+      "Sua linhagem começou a invocar o nome do Senhor."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "4",
+        "v": "25"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Babel (Sinar)"
+    }
+  },
+  "noe": {
+    "nome": "Noé",
+    "significado": "Consolo / Repouso",
+    "sexo": "M",
+    "pai": "lameque",
+    "ocupacao": "Construtor da Arca",
+    "cidade_natal": "Mundo Antigo",
+    "era": "Dilúvio",
+    "tribo": "Patriarcas",
+    "fatos": [
+      "Homem justo em sua geração.",
+      "Construiu a arca e sobreviveu ao Dilúvio."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "6",
+        "v": "9"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Assur (Nínive)"
+    }
+  },
+  "abraao": {
+    "nome": "Abraão",
+    "significado": "Pai de Multidões",
+    "sexo": "M",
+    "pai": "tera",
+    "ocupacao": "Patriarca",
+    "cidade_natal": "Ur dos Caldeus",
+    "era": "Patriarcas",
+    "tribo": "Hebreus",
+    "fatos": [
+      "Recebeu a promessa de Deus.",
+      "Pai da fé.",
+      "Intercedeu por Sodoma."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "12",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Ur"
+    }
+  },
+  "sara": {
+    "nome": "Sara",
+    "significado": "Princesa",
+    "sexo": "F",
+    "pai": "tera",
+    "ocupacao": "Matriarca",
+    "cidade_natal": "Ur dos Caldeus",
+    "era": "Patriarcas",
+    "tribo": "Hebreus",
+    "fatos": [
+      "Esposa de Abraão.",
+      "Mãe de Isaque na velhice."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "17",
+        "v": "15"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa01.png",
+      "ponto": "Hebrom"
+    }
+  },
+  "isaque": {
+    "nome": "Isaque",
+    "significado": "Riso",
+    "sexo": "M",
+    "pai": "abraao",
+    "ocupacao": "Patriarca",
+    "cidade_natal": "Canaã",
+    "era": "Patriarcas",
+    "tribo": "Hebreus",
+    "fatos": [
+      "Filho da promessa.",
+      "Aceitou ser sacrificado no Monte Moriá (mas Deus proveu o cordeiro)."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "21",
+        "v": "3"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa01.png",
+      "ponto": "Hebrom"
+    }
+  },
+  "jaco": {
+    "nome": "Jacó (Israel)",
+    "significado": "Suplantador",
+    "sexo": "M",
+    "pai": "isaque",
+    "ocupacao": "Patriarca / Pastor",
+    "cidade_natal": "Canaã",
+    "era": "Patriarcas",
+    "tribo": "Israel",
+    "fatos": [
+      "Lutou com Deus e teve o nome mudado para Israel.",
+      "Pai das 12 tribos."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "25",
+        "v": "26"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa01.png",
+      "ponto": "Hebrom"
+    }
+  },
+  "juda_patriarca": {
+    "nome": "Judá",
+    "significado": "Louvor",
+    "sexo": "M",
+    "pai": "jaco",
+    "ocupacao": "Líder Tribal",
+    "cidade_natal": "Padã-Arã",
+    "era": "Patriarcas",
+    "tribo": "Judá",
+    "fatos": [
+      "Sugeriu vender José em vez de matá-lo.",
+      "Recebeu a bênção da linhagem real."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "29",
+        "v": "35"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Gósen (Egito)"
+    }
+  },
+  "jose_egito": {
+    "nome": "José do Egito",
+    "significado": "Que Deus acrescente",
+    "sexo": "M",
+    "pai": "jaco",
+    "ocupacao": "Governador do Egito",
+    "cidade_natal": "Canaã",
+    "era": "Patriarcas",
+    "tribo": "Efraim/Manassés",
+    "fatos": [
+      "Vendido pelos irmãos.",
+      "Interpretou os sonhos do Faraó.",
+      "Salvou sua família da fome."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "37",
+        "v": "3"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Mênfis (Egito)"
+    }
+  },
+  "moises": {
+    "nome": "Moisés",
+    "significado": "Tirado das águas",
+    "sexo": "M",
+    "pai": "anrao",
+    "ocupacao": "Libertador / Profeta",
+    "cidade_natal": "Egito",
+    "era": "Êxodo",
+    "tribo": "Levi",
+    "fatos": [
+      "Liderou o povo para fora do Egito.",
+      "Recebeu os Dez Mandamentos.",
+      "Escreveu a Torá."
+    ],
+    "refs": [
+      {
+        "b": "Ex",
+        "c": "2",
+        "v": "10"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa02.png",
+      "ponto": "Monte Sinai"
+    }
+  },
+  "arrao": {
+    "nome": "Arão",
+    "significado": "Iluminado / Alta Montanha",
+    "sexo": "M",
+    "pai": "anrao",
+    "ocupacao": "Sumo Sacerdote",
+    "cidade_natal": "Egito",
+    "era": "Êxodo",
+    "tribo": "Levi",
+    "fatos": [
+      "Primeiro Sumo Sacerdote de Israel.",
+      "Porta-voz de Moisés."
+    ],
+    "refs": [
+      {
+        "b": "Ex",
+        "c": "4",
+        "v": "14"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa02.png",
+      "ponto": "Monte Sinai"
+    }
+  },
+  "josue": {
+    "nome": "Josué",
+    "significado": "O Senhor é Salvação",
+    "sexo": "M",
+    "pai": "num",
+    "ocupacao": "General / Líder",
+    "cidade_natal": "Egito",
+    "era": "Conquista",
+    "tribo": "Efraim",
+    "fatos": [
+      "Sucessor de Moisés.",
+      "Liderou a conquista de Canaã.",
+      "Derrubou as muralhas de Jericó."
+    ],
+    "refs": [
+      {
+        "b": "Js",
+        "c": "1",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa03.png",
+      "ponto": "Jericó"
+    }
+  },
+  "raabe": {
+    "nome": "Raabe",
+    "significado": "Ampla",
+    "sexo": "F",
+    "pai": null,
+    "ocupacao": "Estalajadeira",
+    "cidade_natal": "Jericó",
+    "era": "Conquista",
+    "tribo": "Judá (por casamento)",
+    "fatos": [
+      "Escondeu os espiões israelitas.",
+      "Tornou-se ancestral do Rei Davi."
+    ],
+    "refs": [
+      {
+        "b": "Js",
+        "c": "2",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa03.png",
+      "ponto": "Jericó"
+    }
+  },
+  "rute": {
+    "nome": "Rute",
+    "significado": "Amiga",
+    "sexo": "F",
+    "pai": null,
+    "ocupacao": "Agricultora",
+    "cidade_natal": "Moabe",
+    "era": "Juízes",
+    "tribo": "Judá (por casamento)",
+    "fatos": [
+      "Moabita leal à sua sogra Noemi.",
+      "Bisavó do Rei Davi."
+    ],
+    "refs": [
+      {
+        "b": "Rt",
+        "c": "1",
+        "v": "16"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa03.png",
+      "ponto": "Belém"
+    }
+  },
+  "samuel": {
+    "nome": "Samuel",
+    "significado": "Ouvido por Deus",
+    "sexo": "M",
+    "pai": "elcana",
+    "ocupacao": "Profeta / Juiz",
+    "cidade_natal": "Ramá",
+    "era": "Monarquia Unida",
+    "tribo": "Levi",
+    "fatos": [
+      "Último Juiz de Israel.",
+      "Ungiu Saul e Davi como reis."
+    ],
+    "refs": [
+      {
+        "b": "1Sm",
+        "c": "1",
+        "v": "20"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa04.png",
+      "ponto": "Siló"
+    }
+  },
+  "davi": {
+    "nome": "Rei Davi",
+    "significado": "Amado",
+    "sexo": "M",
+    "pai": "jesse",
+    "ocupacao": "Rei / Pastor / Músico",
+    "cidade_natal": "Belém",
+    "era": "Monarquia Unida",
+    "tribo": "Judá",
+    "fatos": [
+      "Derrotou Golias.",
+      "Expandiu o reino de Israel.",
+      "Autor de muitos Salmos."
+    ],
+    "refs": [
+      {
+        "b": "1Sm",
+        "c": "16",
+        "v": "13"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa04.png",
+      "ponto": "Jerusalém"
+    }
+  },
+  "salomao": {
+    "nome": "Salomão",
+    "significado": "Pacífico",
+    "sexo": "M",
+    "pai": "davi",
+    "ocupacao": "Rei / Sábio",
+    "cidade_natal": "Jerusalém",
+    "era": "Monarquia Unida",
+    "tribo": "Judá",
+    "fatos": [
+      "O homem mais sábio que já viveu.",
+      "Construiu o Templo.",
+      "Escreveu Provérbios."
+    ],
+    "refs": [
+      {
+        "b": "1Rs",
+        "c": "3",
+        "v": "12"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa04.png",
+      "ponto": "Jerusalém"
+    }
+  },
+  "elias": {
+    "nome": "Elias",
+    "significado": "O Senhor é Deus",
+    "sexo": "M",
+    "pai": null,
+    "ocupacao": "Profeta",
+    "cidade_natal": "Tisbe",
+    "era": "Monarquia Dividida",
+    "tribo": "-",
+    "fatos": [
+      "Desafiou os profetas de Baal no Carmelo.",
+      "Foi arrebatado ao céu."
+    ],
+    "refs": [
+      {
+        "b": "1Rs",
+        "c": "17",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa10.png",
+      "ponto": "Samaria"
+    }
+  },
+  "maria_mae": {
+    "nome": "Maria",
+    "significado": "Soberana / Amada",
+    "sexo": "F",
+    "pai": "eli_maria",
+    "ocupacao": "Mãe de Jesus",
+    "cidade_natal": "Nazaré",
+    "era": "Novo Testamento",
+    "tribo": "Judá",
+    "fatos": [
+      "Concebeu do Espírito Santo.",
+      "Esteve presente na crucificação."
+    ],
+    "refs": [
+      {
+        "b": "Lc",
+        "c": "1",
+        "v": "28"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa11.png",
+      "ponto": "Nazaré"
+    }
+  },
+  "jose_carpinteiro": {
+    "nome": "José",
+    "significado": "Que Deus acrescente",
+    "sexo": "M",
+    "pai": "jacobe",
+    "ocupacao": "Carpinteiro",
+    "cidade_natal": "Nazaré",
+    "era": "Novo Testamento",
+    "tribo": "Judá",
+    "fatos": [
+      "Pai adotivo de Jesus.",
+      "Descendente real de Davi."
+    ],
+    "refs": [
+      {
+        "b": "Mt",
+        "c": "1",
+        "v": "16"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa11.png",
+      "ponto": "Nazaré"
+    }
+  },
+  "jesus": {
+    "nome": "JESUS CRISTO",
+    "significado": "O Senhor Salva",
+    "sexo": "M",
+    "pai": "jose_carpinteiro",
+    "ocupacao": "Salvador / Messias",
+    "cidade_natal": "Belém",
+    "era": "Novo Testamento",
+    "tribo": "Judá",
+    "fatos": [
+      "Filho de Deus.",
+      "Morreu pelos pecados do mundo e ressuscitou."
+    ],
+    "refs": [
+      {
+        "b": "Mt",
+        "c": "1",
+        "v": "21"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa11.png",
+      "ponto": "Belém"
+    }
+  },
+  "pedro_apostolo": {
+    "nome": "Pedro",
+    "significado": "Pedra",
+    "sexo": "M",
+    "pai": "jonas",
+    "ocupacao": "Pescador / Apóstolo",
+    "cidade_natal": "Betsaida",
+    "era": "Igreja Primitiva",
+    "tribo": "-",
+    "fatos": [
+      "Líder dos apóstolos.",
+      "Pregou no Pentecostes."
+    ],
+    "refs": [
+      {
+        "b": "Mt",
+        "c": "16",
+        "v": "18"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa11.png",
+      "ponto": "Cafarnaum"
+    }
+  },
+  "paulo_apostolo": {
+    "nome": "Paulo",
+    "significado": "Pequeno",
+    "sexo": "M",
+    "pai": null,
+    "ocupacao": "Missionário / Apóstolo",
+    "cidade_natal": "Tarso",
+    "era": "Igreja Primitiva",
+    "tribo": "Benjamim",
+    "fatos": [
+      "Escreveu grande parte do Novo Testamento.",
+      "Levou o evangelho aos gentios."
+    ],
+    "refs": [
+      {
+        "b": "At",
+        "c": "9",
+        "v": "15"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa13.png",
+      "ponto": "Tarso"
+    }
+  },
+  "enoque": {
+    "nome": "Enoque",
+    "significado": "Dedicado",
+    "sexo": "M",
+    "pai": "jarede",
+    "ocupacao": "Profeta",
+    "cidade_natal": "Mesopotâmia",
+    "era": "Pré-Diluviana",
+    "tribo": "Humanidade",
+    "fatos": [
+      "Andou com Deus."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "5",
+        "v": "24"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Babel (Sinar)"
+    }
+  },
+  "metusalem": {
+    "nome": "Metusalém",
+    "significado": "Homem do dardo",
+    "sexo": "M",
+    "pai": "enoque",
+    "ocupacao": "Patriarca",
+    "cidade_natal": "Mesopotâmia",
+    "era": "Pré-Diluviana",
+    "tribo": "Humanidade",
+    "fatos": [
+      "Viveu 969 anos."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "5",
+        "v": "27"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Babel (Sinar)"
+    }
+  },
+  "tera": {
+    "nome": "Terá",
+    "significado": "Atraso",
+    "sexo": "M",
+    "pai": "naor",
+    "ocupacao": "Patriarca",
+    "cidade_natal": "Ur",
+    "era": "Patriarcas",
+    "tribo": "Semitas",
+    "fatos": [
+      "Pai de Abraão."
+    ],
+    "refs": [
+      {
+        "b": "Gn",
+        "c": "11",
+        "v": "27"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa09.png",
+      "ponto": "Ur"
+    }
+  },
+  "boaz": {
+    "nome": "Boaz",
+    "significado": "Força",
+    "sexo": "M",
+    "pai": "salmom",
+    "ocupacao": "Remidor",
+    "cidade_natal": "Belém",
+    "era": "Juízes",
+    "tribo": "Judá",
+    "fatos": [
+      "Casou com Rute."
+    ],
+    "refs": [
+      {
+        "b": "Rt",
+        "c": "4",
+        "v": "9"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa03.png",
+      "ponto": "Belém"
+    }
+  },
+  "obede": {
+    "nome": "Obede",
+    "significado": "Servo",
+    "sexo": "M",
+    "pai": "boaz",
+    "ocupacao": "Patriarca",
+    "cidade_natal": "Belém",
+    "era": "Juízes",
+    "tribo": "Judá",
+    "fatos": [
+      "Avô de Davi."
+    ],
+    "refs": [
+      {
+        "b": "Rt",
+        "c": "4",
+        "v": "17"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa03.png",
+      "ponto": "Belém"
+    }
+  },
+  "jesse": {
+    "nome": "Jessé",
+    "significado": "Riqueza",
+    "sexo": "M",
+    "pai": "obede",
+    "ocupacao": "Fazendeiro",
+    "cidade_natal": "Belém",
+    "era": "Monarquia",
+    "tribo": "Judá",
+    "fatos": [
+      "Pai de Davi."
+    ],
+    "refs": [
+      {
+        "b": "1Sm",
+        "c": "16",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa04.png",
+      "ponto": "Belém"
+    }
+  },
+  "miria": {
+    "nome": "Miriã",
+    "significado": "Rebelde",
+    "sexo": "F",
+    "pai": "anrao",
+    "ocupacao": "Profetisa",
+    "cidade_natal": "Egito",
+    "era": "Êxodo",
+    "tribo": "Levi",
+    "fatos": [
+      "Irmã de Moisés."
+    ],
+    "refs": [
+      {
+        "b": "Ex",
+        "c": "15",
+        "v": "20"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa02.png",
+      "ponto": "Mar Vermelho"
+    }
+  },
+  "zacarias_pai": {
+    "nome": "Zacarias",
+    "significado": "Deus lembrou",
+    "sexo": "M",
+    "pai": null,
+    "ocupacao": "Sacerdote",
+    "cidade_natal": "Judeia",
+    "era": "Novo Testamento",
+    "tribo": "Levi",
+    "fatos": [
+      "Pai de João Batista."
+    ],
+    "refs": [
+      {
+        "b": "Lc",
+        "c": "1",
+        "v": "5"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa12.png",
+      "ponto": "Templo"
+    }
+  },
+  "isabel": {
+    "nome": "Isabel",
+    "significado": "Promessa",
+    "sexo": "F",
+    "pai": null,
+    "ocupacao": "Matriarca",
+    "cidade_natal": "Judeia",
+    "era": "Novo Testamento",
+    "tribo": "Levi",
+    "fatos": [
+      "Mãe de João Batista."
+    ],
+    "refs": [
+      {
+        "b": "Lc",
+        "c": "1",
+        "v": "36"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa11.png",
+      "ponto": "Judeia"
+    }
+  },
+  "calebe": {
+    "nome": "Calebe",
+    "significado": "Sincero",
+    "sexo": "M",
+    "pai": "jefone",
+    "ocupacao": "Espia",
+    "cidade_natal": "Egito",
+    "era": "Conquista",
+    "tribo": "Judá",
+    "fatos": [
+      "Relatório fiel."
+    ],
+    "refs": [
+      {
+        "b": "Nm",
+        "c": "13",
+        "v": "30"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa03.png",
+      "ponto": "Hebrom"
+    }
+  },
+  "josias": {
+    "nome": "Josias",
+    "significado": "O Senhor apoia",
+    "sexo": "M",
+    "pai": "amom",
+    "ocupacao": "Rei",
+    "cidade_natal": "Jerusalém",
+    "era": "Monarquia Dividida",
+    "tribo": "Judá",
+    "fatos": [
+      "Reformou a adoração em Judá."
+    ],
+    "refs": [
+      {
+        "b": "2Rs",
+        "c": "22",
+        "v": "1"
+      }
+    ],
+    "localizacao": {
+      "mapa": "mapa04.png",
+      "ponto": "Jerusalém"
+    }
+  }
+}
